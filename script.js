@@ -125,6 +125,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "education": "B.Sc. Computer Science from Yenepoya Institute of Arts, Science, Commerce and Management (Oct 2022 – Aug 2025, 79.8%). <br><a href='#education' class='underline text-green-400'>View Education</a>.",
         "cert": "Certifications include Ethical Hacker &amp; Threat Hunting Training (CyberSapiens), IBM Cybersecurity Advanced Certificate, Google Foundations of Cybersecurity, and ISC2 Network Security. <br><a href='#certifications' class='underline text-green-400'>View Certifications</a>.",
         "contact": "You can reach him at <strong>akshay.ramesha.vr@gmail.com</strong>, +91 6362724403, LinkedIn, or GitHub (<strong>github.com/akshaykanathur</strong>). <br><a href='#contact' class='underline text-green-400'>Contact Section</a>.",
+        "location": "Based in Kochi, Kerala, India. Open to relocate anywhere in India (preferred: Kochi, Bangalore &amp; across Kerala).",
+        "relocate": "Open to relocate anywhere in India (preferred: Kochi, Bangalore &amp; across Kerala).",
         "resume": "You can download the latest CV from the navigation bar.",
         "default": "Command not recognized. Try keywords like: 'skills', 'experience', 'projects', 'education', 'certs', 'resume', or 'contact'."
     };
