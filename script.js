@@ -119,12 +119,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const botBrain = {
         "hello": "Greetings. How can I assist you with Akshay's portfolio?",
         "hi": "System online. Hello.",
-        "skills": "Akshay specializes in SOC Operations, and Penetration Testing <br><a href='#skills' class='underline text-green-400'>Click here to see full skills</a>.",
-        "experience": "He has interned at CyberSapiens (SOC Analyst intern), and Eye Q Dot Net.",
-        "projects": "Key projects include Detecting nmap scans using Wazuh and Suricata, Detecting successful ssh bruteforce with Wazuh. <br><a href='#projects' class='underline text-green-400'>View Projects</a>.",
-        "contact": "You can reach him at <strong>akshay.ramesha.vr@gmail.com</strong> or via LinkedIn.",
-        "resume": "You can download the CV from the navigation bar.",
-        "default": "Command not recognized. Try keywords like: 'skills', 'projects', 'resume', or 'contact'."
+        "skills": "Akshay works across SOC &amp; SIEM (Splunk, Wazuh), VAPT, Web/API security (Burp Suite, OWASP Top 10), Network Pentesting (Nmap, Metasploit), Threat Detection (Suricata, MITRE ATT&amp;CK), and Python/Bash scripting. <br><a href='#skills' class='underline text-green-400'>Click here to see full skills</a>.",
+        "experience": "He is currently a Junior Cyber Security Researcher &amp; Trainer at Offenso Hackers Academy, and previously interned at CyberSapiens United LLP (SOC Analyst Intern) and Eye Q Dot Net Pvt. Ltd. (Cybersecurity Intern). <br><a href='#experience' class='underline text-green-400'>View Experience</a>.",
+        "projects": "Featured labs include Wazuh + Suricata SOC Monitoring Lab, Splunk SSH Log Visualizer, osquery Practicals, Web App Security Testing, VulnHub challenges, and TryHackMe Blue. <br><a href='#projects' class='underline text-green-400'>View Projects</a>.",
+        "education": "B.Sc. Computer Science from Yenepoya Institute of Arts, Science, Commerce and Management (Oct 2022 – Aug 2025, 79.8%). <br><a href='#education' class='underline text-green-400'>View Education</a>.",
+        "cert": "Certifications include Ethical Hacker &amp; Threat Hunting Training (CyberSapiens), IBM Cybersecurity Advanced Certificate, Google Foundations of Cybersecurity, and ISC2 Network Security. <br><a href='#certifications' class='underline text-green-400'>View Certifications</a>.",
+        "contact": "You can reach him at <strong>akshay.ramesha.vr@gmail.com</strong>, +91 6362724403, LinkedIn, or GitHub (<strong>github.com/akshaykanathur</strong>). <br><a href='#contact' class='underline text-green-400'>Contact Section</a>.",
+        "resume": "You can download the latest CV from the navigation bar.",
+        "default": "Command not recognized. Try keywords like: 'skills', 'experience', 'projects', 'education', 'certs', 'resume', or 'contact'."
     };
 
     // Handle User Input
@@ -156,7 +158,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const lowerInput = userText.toLowerCase();
 
                 for (const key in botBrain) {
-                    if (lowerInput.includes(key)) {
+                    if (key === "default") continue;
+                    const pattern = key.length <= 3 ? new RegExp(`\\b${key}\\b`) : null;
+                    if (pattern ? pattern.test(lowerInput) : lowerInput.includes(key)) {
                         response = botBrain[key];
                         break;
                     }
@@ -227,7 +231,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const textElement = document.getElementById('typewriter-text');
     if (textElement) {
-        const roles = ["Cybersecurity Analyst", "SOC Analyst"];
+        const roles = [
+            "Cybersecurity Analyst",
+            "Junior Security Researcher & Trainer",
+            "SOC Operations & VAPT"
+        ];
         let roleIndex = 0, charIndex = 0, isDeleting = false;
 
         function type() {
